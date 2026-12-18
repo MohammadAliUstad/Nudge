@@ -1,6 +1,6 @@
-Grit combines a to-do list and a daily habit tracker in one focused, ad-free app — so you can plan your day and build routines in the same place.
+Nudge combines a to-do list and a daily habit tracker in one focused, ad-free app — so you can plan your day and build routines in the same place.
 
-Whether you want a simple checklist, a habit streak, or a measurable goal, Grit keeps everything on your phone, offline and in sync.
+Whether you want a simple checklist, a habit streak, or a measurable goal, Nudge keeps everything on your phone, offline and in sync.
 
 ▸ TASKS THAT STAY ORGANIZED
 • Categorize tasks into custom lists
@@ -36,6 +36,6 @@ Whether you want a simple checklist, a habit streak, or a measurable goal, Grit 
 • Open source, GPL-3.0
 • Available in 35+ languages
 
-Grit Plus unlocks extra themes, unlimited habits, subtasks and full analytics. Prefer everything unlocked? The FOSS variant on GitHub and F-Droid includes every feature for free.
+Every feature is free: no subscriptions, no ads, no paywall.
 
-Made with Kotlin and Jetpack Compose. Open source under GPL-3.0 — contributions welcome.
+Made with Kotlin and Jetpack Compose by Yugen Tech. Based on Grit, open source under GPL-3.0.

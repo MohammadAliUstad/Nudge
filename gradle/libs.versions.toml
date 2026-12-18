@@ -8,10 +8,8 @@ espresso-core = "3.7.0"
 junit = "4.13.2"
 junit-version = "1.3.0"
 kotlinx-datetime = "0.8.0"
-purchases = "11.5.0"
 splashscreen = "1.2.0"
 datastore = "1.3.0"
-colorpicker = "1.3.0"
 glance = "1.2.0"
 koin = "4.2.2"
 koin-plugin = "1.2.3"
@@ -20,8 +18,10 @@ ksp = "2.3.10"
 material3 = "1.13.0-rc01"
 reorderable = "3.1.0"
 room3 = "3.0.3"
-navigation = "1.2.0"
+navigation-compose = "2.10.0"
+material3-adaptive = "1.3.0"
 materialkolor = "5.0.1"
+compottie = "2.3.3"
 compose-junit = "1.13.0"
 biometric = "1.4.0-alpha02"
 truth = "1.4.5"
@@ -33,9 +33,6 @@ kotlinx-serialization-json = "1.13.0"
 spotless = "8.12.0"
 filekit = "0.17.1"
 sqlite = "2.7.1"
-navigation-adaptive = "1.3.0"
-androidx-lifecycle = "2.11.0"
-posthog = "4.1.0"
 ktfmt = "0.61"
 
 [libraries]
@@ -56,16 +53,18 @@ filekit-core = { module = "io.github.vinceglb:filekit-core", version.ref = "file
 filekit-dialogs = { module = "io.github.vinceglb:filekit-dialogs", version.ref = "filekit" }
 androidx-biometric = { group = "androidx.biometric", name = "biometric-ktx", version.ref = "biometric" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
-jetbrains-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "navigation" }
-jetbrains-navigation3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive-navigation3", version.ref = "navigation-adaptive" }
-jetbrains-navigation3-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "androidx-lifecycle" }
+jetbrains-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation-compose" }
 
 # CMP
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
+# Material Icons, the same icon set Sessions and Quill use (last multiplatform release)
+compose-material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "material3-adaptive" }
+compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version = "1.7.3" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-ui-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version.ref = "compose-multiplatform" }
 compose-ui-tooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-multiplatform" }
 compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
 compose-windowsizeclass = { module = "org.jetbrains.compose.material3:material3-window-size-class", version.ref = "compose-windowsizeclass" }
@@ -81,17 +80,14 @@ koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "
 # Others
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
 junit = { module = "junit:junit", version.ref = "junit" }
-purchases = { module = "com.revenuecat.purchases:purchases", version.ref = "purchases" }
-purchases-ui = { module = "com.revenuecat.purchases:purchases-ui", version.ref = "purchases" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
 materialkolor = { module = "com.materialkolor:material-kolor", version.ref = "materialkolor" }
-colorpicker-compose = { module = "com.github.skydoves:colorpicker-compose", version.ref = "colorpicker" }
+compottie = { module = "io.github.alexzhirkevich:compottie", version.ref = "compottie" }
 calendar = { module = "com.kizitonwose.calendar:compose-multiplatform", version.ref = "calendar" }
 truth = { module = "com.google.truth:truth", version.ref = "truth" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
-posthog = { module = "com.posthog:posthog-android", version.ref = "posthog" }
 confetti = { module = "io.github.vinceglb:confettikit", version.ref = "confetti" }
 
 [plugins]

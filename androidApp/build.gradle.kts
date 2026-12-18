@@ -14,8 +14,6 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
@@ -26,18 +24,18 @@ plugins {
     alias(libs.plugins.koin.compiler)
 }
 
-val appName = "Grit"
-val appVersionCode = 6520
-val appVersionName = "6.5.2"
+val appName = "Nudge"
+val appVersionCode = 1
+val appVersionName = "1.0.0"
 
 val gitHash = execute("git", "rev-parse", "HEAD").take(7)
 
 android {
-    namespace = "com.shub39.grit"
+    namespace = "com.yugentech.nudge"
     compileSdk { version = release(libs.versions.targetSdk.get().toInt()) { minorApiLevel = 2 } }
 
     defaultConfig {
-        applicationId = "com.shub39.grit"
+        applicationId = "com.yugentech.nudge"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = appVersionCode
@@ -46,7 +44,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         vectorDrawables { useSupportLibrary = true }
-        androidResources { generateLocaleConfig = true }
+        androidResources { generateLocaleConfig = false }
     }
 
     buildTypes {
@@ -76,31 +74,6 @@ android {
             applicationIdSuffix = ".debug"
             resValue("string", "app_name", "$appName Debug")
         }
-    }
-
-    flavorDimensions += "version"
-
-    productFlavors {
-        create("play") {
-            val localProperties = Properties()
-            val localFile = rootProject.file("local.properties")
-
-            if (localFile.exists()) localProperties.load(localFile.inputStream())
-
-            val postHogApiKey = localProperties.getProperty("POSTHOG_API_KEY") ?: ""
-            val postHogHost = localProperties.getProperty("POSTHOG_HOST") ?: ""
-
-            if (postHogHost.isBlank() || postHogApiKey.isBlank()) {
-                println("WARNING: POSTHOG_API_KEY and POSTHOG_HOST must be set in local.properties")
-            }
-
-            dimension = "version"
-            versionNameSuffix = "-play"
-
-            buildConfigField("String", "POSTHOG_API_KEY", "\"$postHogApiKey\"")
-            buildConfigField("String", "POSTHOG_HOST", "\"$postHogHost\"")
-        }
-        create("foss") { dimension = "version" }
     }
 
     compileOptions {
@@ -152,10 +125,6 @@ dependencies {
     implementation(projects.shared.ui)
     implementation(projects.shared.logic)
 
-    "playImplementation"(libs.purchases)
-    "playImplementation"(libs.purchases.ui)
-    "playImplementation"(libs.posthog)
-
     implementation(libs.filekit.core)
     implementation(libs.filekit.dialogs)
 
@@ -167,7 +136,7 @@ dependencies {
     implementation(libs.compose.ui.tooling)
     implementation(libs.compose.ui.tooling.preview)
 
-    implementation(libs.jetbrains.navigation3.ui)
+    implementation(libs.jetbrains.navigation.compose)
     implementation(libs.compose.windowsizeclass)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.room.runtime)

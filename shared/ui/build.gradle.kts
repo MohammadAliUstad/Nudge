@@ -42,14 +42,14 @@ kotlin {
         target.binaries.framework {
             baseName = "Shared"
             isStatic = true
-            binaryOption("bundleId", "com.shub39.grit.shared")
+            binaryOption("bundleId", "com.yugentech.nudge.shared")
             export(projects.shared.core)
             export(projects.shared.logic)
         }
     }
 
     android {
-        namespace = "com.shub39.grit.shared.ui"
+        namespace = "com.yugentech.nudge.shared.ui"
         compileSdk {
             version = release(libs.versions.targetSdk.get().toInt()) { minorApiLevel = 2 }
         }
@@ -64,6 +64,7 @@ kotlin {
             api(projects.shared.logic)
 
             implementation(libs.compose.material3)
+            implementation(libs.compose.material.icons.extended)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
@@ -71,16 +72,16 @@ kotlin {
             implementation(libs.compose.windowsizeclass)
             implementation(libs.compose.ui.tooling.preview)
 
-            implementation(libs.jetbrains.navigation3.ui)
-            implementation(libs.jetbrains.navigation3.viewmodel)
-            implementation(libs.jetbrains.navigation3.adaptive)
+            implementation(libs.compose.material3.adaptive)
+            implementation(libs.compose.ui.backhandler)
+            api(libs.jetbrains.navigation.compose)
 
             implementation(libs.kotlinx.datetime)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.reorderable)
             implementation(libs.calendar)
             implementation(libs.materialkolor)
-            implementation(libs.colorpicker.compose)
+            implementation(libs.compottie)
             implementation(libs.confetti)
 
             implementation(libs.koin.core)

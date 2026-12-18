@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the settings, appearance and about screens, laid out as in Sessions -->
+<resources>
+    <string name="appearance">Appearance</string>
+    <string name="appearance_subtitle">Make Nudge look the way you like</string>
+    <string name="theme_mode">Theme mode</string>
+    <string name="color_theme">Colour theme</string>
+    <string name="amoled_title">AMOLED black</string>
+    <string name="amoled_subtitle">Pure black backgrounds in dark mode</string>
+    <string name="amoled_unavailable">Turn on dark mode to use this</string>
+    <string name="state_selected">Selected</string>
+    <string name="back">Back</string>
+
+    <string name="color_theme_dynamic">Dynamic</string>
+    <string name="color_theme_nudge">Nudge</string>
+    <string name="color_theme_lagoon">Lagoon</string>
+    <string name="color_theme_grove">Grove</string>
+    <string name="color_theme_harvest">Harvest</string>
+    <string name="color_theme_sakura">Sakura</string>
+    <string name="color_theme_alpine">Alpine</string>
+    <string name="color_theme_twilight">Twilight</string>
+    <string name="color_theme_mocha">Mocha</string>
+
+    <!-- Settings -->
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_enable_notifications">Enable Notifications</string>
+    <string name="settings_enable_notifications_subtitle">Let Nudge remind you about your tasks and habits</string>
+    <string name="settings_notification_system">Notification Settings</string>
+    <string name="settings_notification_system_subtitle">Sounds, badges and how reminders appear</string>
+    <string name="settings_section_haptics">Haptics</string>
+    <string name="settings_haptic_feedback">Haptic Feedback</string>
+    <string name="settings_haptic_feedback_subtitle">Feel vibrations throughout the app</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_colors">Theme &amp; Colours</string>
+    <string name="settings_theme_colors_subtitle">Mode, colour theme and font</string>
+    <string name="settings_about_nudge">About Nudge</string>
+    <string name="settings_whats_new">What\'s New</string>
+    <string name="settings_whats_new_subtitle">See the latest changes</string>
+    <string name="settings_more_from_us">More from us</string>
+    <string name="settings_more_from_us_subtitle">Explore our other apps</string>
+
+    <!-- About -->
+    <string name="about_subtitle">The app and the people behind it</string>
+    <string name="about_section_connect">Connect</string>
+    <string name="about_section_spread">Spread the word</string>
+    <string name="about_section_legal">Legal</string>
+    <string name="app_description">A calm task and habit tracker that nudges you towards the things that matter.</string>
+    <string name="contact_developer">Contact Developer</string>
+    <string name="about_contact_subtitle">Questions, ideas or bugs, write to us</string>
+    <string name="about_donate">Donate</string>
+    <string name="about_donate_subtitle">Support the development</string>
+    <string name="visit_github">GitHub</string>
+    <string name="view_source_code_and_contribute">View source code and contribute</string>
+    <string name="report_bug">Report a Bug</string>
+    <string name="report_bug_subtitle">Open an issue on GitHub</string>
+    <string name="about_more_apps_subtitle">Discover other apps we\'ve built</string>
+    <string name="about_rate">Rate Nudge</string>
+    <string name="about_rate_subtitle">Leave a review on the Play Store</string>
+    <string name="about_share">Share Nudge</string>
+    <string name="about_share_subtitle">Help others build better habits</string>
+    <string name="share_message">Check out Nudge, a calm task and habit tracker\nhttps://play.google.com/store/apps/details?id=com.yugentech.nudge</string>
+    <string name="based_on_grit">Based on Grit</string>
+    <string name="based_on_grit_desc">Open source habit tracker, GPL-3.0</string>
+    <string name="licence">Licence</string>
+    <string name="licence_desc">GPL-3.0 licence</string>
+    <string name="attributions_title">Attributions</string>
+    <string name="about_attributions_subtitle">Animated icons by Lordicon</string>
+
+    <!-- Donation dialog -->
+    <string name="donation_title">Fuel the Development</string>
+    <string name="donation_message">Nudge is free and open source. If it helps you, consider supporting the journey!</string>
+    <string name="donation_kofi">Buy a coffee on Ko-fi</string>
+    <string name="donation_github">Star Nudge on GitHub</string>
+    <string name="maybe_later">Maybe Later</string>
+
+    <!-- More from us -->
+    <string name="more_from_us">More from us</string>
+    <string name="more_apps_sheet_subtitle">Made with the same care.</string>
+    <string name="sessions_tagline">A minimal pomodoro focus app</string>
+    <string name="get_app">Get</string>
+    <string name="more_apps_coming_soon">Coming soon</string>
+    <string name="quill_tagline">Read Deeper. Think Further.</string>
+    <string name="mynt_tagline">Your Voice Money Assistant</string>
+    <string name="hajime_tagline">Learn to Read Japanese</string>
+    <string name="ryori_tagline">Cook Something Wonderful</string>
+    <string name="settings_section_data">Backup</string>
+    <string name="settings_section_about">About</string>
+</resources>

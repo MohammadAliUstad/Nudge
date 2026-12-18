@@ -1,55 +1,148 @@
-![](fastlane/metadata/android/en-US/images/featureGraphic.png)
+<div align="center">
 
-[<img alt="Get it on Google Play" src="badges/playstore.png" width="180px">](https://play.google.com/store/apps/details?id=com.shub39.grit)
-[<img alt="Get it on github" src="badges/github.png" width="180px">](https://github.com/shub39/Grit/releases)
+<h1>Nudge</h1>
 
-# Screenshots
+<p><i>A to-do list and a daily habit tracker in one focused, ad-free app.</i></p>
 
-## Phone
-| ![Image 1](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Image 2](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) |
-|:-------------------------------------------------------------------------:|:-------------------------------------------------------------------------:|
-| ![Image 3](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Image 4](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
+<br/>
 
-## Tablets and Desktop
-| ![Image 1](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Image 2](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png)  |
-|:-------------------------------------------------------------------------:|:--------------------------------------------------------------------------:|
-| ![Image 3](fastlane/metadata/android/en-US/images/phoneScreenshots/9.png) | ![Image 4](fastlane/metadata/android/en-US/images/phoneScreenshots/10.png) |
+[Report Bug](https://github.com/MohammadAliUstad/Nudge/issues) · [Request Feature](https://github.com/MohammadAliUstad/Nudge/issues) · [Download Latest Release](https://github.com/MohammadAliUstad/Nudge/releases)
 
-Check out planned changes in [RoadMap](https://github.com/shub39/Grit/discussions/66)
+</div>
 
-# Motivation 
+---
 
-There are plenty of todo list and habit tracker apps for android. Some have the features I love 
-while some have good UI design. While learning android I made this app for myself that brings 
-together all the features that I like keeping everything simple. I eventually want to turn this app 
-into a productivity hub with many social features like progress sharing in the form of beautiful 
-cards.
+## Overview
 
-## Translations
+Nudge brings your tasks and your habits into the same place. Plan the day with a to-do list, build routines with habits, and watch your streaks grow with analytics and home screen widgets.
 
-Translations are done via weblate, you can contribute there!
-[<img src="https://hosted.weblate.org/widget/grit/multi-auto.svg" alt="Translation status" />](https://hosted.weblate.org/engage/grit/)
-[<img src="https://hosted.weblate.org/widget/grit/287x66-grey.png" alt="Translation status" />](https://hosted.weblate.org/engage/grit/)
+Every feature is free: no subscriptions, no ads and no account. Everything stays on your phone and works offline.
 
-# Inspiration and Tech used
+Nudge is based on [Grit](https://github.com/shub39/Grit) by Shubham Gorai.
 
-- [Loop Habit Tracker](https://github.com/iSoron/uhabits)
-- Kotlin and Jetpack Compose 🖤
-- Compose Multiplatform and Kotlin wasm for the Web Demo
-- [Compose Reorderable](https://github.com/Calvin-LL/Reorderable)
-- [MaterialKolor](https://github.com/jordond/MaterialKolor)
-- [ColorPicker Compose](https://github.com/skydoves/colorpicker-compose)
-- [Compose Calendar](https://github.com/boguszpawlowski/ComposeCalendar)
-- [Revenuecat Android SDK](https://github.com/RevenueCat/purchases-android)
+---
 
-# Contributing
+## ✨ Key Features
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for 
-submitting pull requests.
+### Tasks
+- **Categories:** Group tasks into your own categories.
+- **Subtasks:** Break a task into smaller steps.
+- **Reminders:** Get reminded when a task is due.
+- **Drag to Reorder:** Put your tasks in the order you'll do them.
 
-# Security
+### Habits
+- **Yes/No and Measurable Habits:** Track whether you did it, or how much, with a target.
+- **Chosen Days:** Pick the days of the week each habit is for.
+- **Daily Reminders:** A nudge at the time you choose.
 
-SHA-256 fingerprint for the signing certificate used for github releases
+### Progress & Analytics
+- **Streaks:** See how many days in a row you've kept a habit.
+- **Heat Maps & Calendar:** Every day you've done a habit, at a glance.
+- **Weekly Charts & Overall Analytics:** How your week went, and how you're doing over time.
+
+### Widgets
+- **4 Home Screen Widgets:** All tasks, habit overview, habit streak and weekly chart.
+
+### Make It Yours
+- **Material 3 Expressive:** Material You colours, an AMOLED theme and custom palettes.
+- **Adaptive Layouts:** Works on phones, tablets and foldables.
+- **9 Languages:** English, Spanish, Portuguese (Brazil), French, German, Japanese, Korean, Simplified Chinese and Russian.
+
+### Your Data
+- **Biometric Lock:** Keep your tasks and habits behind your fingerprint or face.
+- **Backup Export & Restore:** Save everything to a file and bring it back later.
+- **Works Fully Offline:** No account, nothing sent to the cloud.
+
+---
+
+## Technical Architecture
+
 ```text
-0F:E1:B9:F4:4A:4D:B9:7E:C5:09:48:F5:18:9F:6B:43:00:71:6C:C6:D4:84:3F:56:98:D6:14:A2:15:2E:21:88
+Language:             Kotlin (Multiplatform)
+UI Framework:         Compose Multiplatform (Material 3 Expressive)
+Architecture:         MVVM
+Dependency Injection: Koin
+Local Database:       Room
+Concurrency:          Kotlin Coroutines & Flow
+Code Style:           Spotless
+Min / Target SDK:     29 (Android 10) / 37
 ```
+
+### Modules
+* `:androidApp` - Builds the Android app, with the widgets and Android-specific code.
+* `:shared:ui` - Multiplatform UI: Compose screens for habits and tasks, and shared components.
+* `:shared:core` - Multiplatform core: domain models, repository interfaces and business logic.
+* `:desktopApp` - A desktop build, used for hot reload and testing features.
+
+### Tech Stack
+* **Kotlin Multiplatform** - Shared code across Android and desktop.
+* **Compose Multiplatform** - Declarative UI toolkit.
+* **Material 3 Expressive** - The newest Material Design system, with adaptive layouts.
+* **MVVM Architecture** - Separation of concerns for maintainable code.
+* **Room Database** - Tasks and habits, stored on the phone.
+* **Koin** - Lightweight dependency injection.
+* **Kotlinx Serialization** - Backup files.
+* **Glance** - Home screen widgets.
+* **Coroutines & Flow** - Asynchronous programming made simple.
+
+---
+
+## Setup & Installation
+
+### Prerequisites
+
+* Android Studio (latest version recommended)
+* JDK 21
+* Android SDK API 29+
+
+### Steps
+
+1. **Clone the Repository**
+```bash
+git clone https://github.com/MohammadAliUstad/Nudge.git
+cd Nudge
+```
+
+2. **Build & Run**
+* Open the project in Android Studio
+* Sync Gradle files
+* Select the `androidApp` configuration and your target device/emulator
+* Click Run ▶️
+
+Or from the command line:
+```bash
+./gradlew :androidApp:assembleDebug
+```
+
+No backend or API keys are needed.
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome: fork the repo, make your change on a branch, and open a pull request against `main`. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and run `./gradlew spotlessApply` before committing.
+
+---
+
+## 📄 License
+
+Nudge is free and open source software, licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [`LICENSE`](LICENSE) for the full text and [`NOTICE.md`](NOTICE.md) for the copyright notice and the list of changes from Grit.
+
+Nudge is a modified version of [Grit](https://github.com/shub39/Grit), Copyright (C) 2026 Shubham Gorai. The copyright notices at the top of the source files are Shubham Gorai's and are kept as the GPL requires.
+
+### Credits
+
+* [Grit](https://github.com/shub39/Grit), the app Nudge is built on
+* [Loop Habit Tracker](https://github.com/iSoron/uhabits)
+* [Compose Reorderable](https://github.com/Calvin-LL/Reorderable)
+* [MaterialKolor](https://github.com/jordond/MaterialKolor)
+* [ColorPicker Compose](https://github.com/skydoves/colorpicker-compose)
+* [Compose Calendar](https://github.com/boguszpawlowski/ComposeCalendar)
+
+---
+
+## Contact
+
+Found a bug or have an idea? [Open an issue](https://github.com/MohammadAliUstad/Nudge/issues) or [send an email](mailto:mohammadaliustad@gmail.com).
+
+Nudge is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech). Also from the same desk: [Sessions](https://github.com/MohammadAliUstad/Sessions), a focus timer.

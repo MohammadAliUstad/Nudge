@@ -1,0 +1,194 @@
+/*
+ * Copyright (C) 2026  Shubham Gorai
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.yugentech.nudge.shared.ui.components
+
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import io.github.vinceglb.confettikit.compose.ConfettiKit
+import io.github.vinceglb.confettikit.compose.ConfettiKitState
+import io.github.vinceglb.confettikit.compose.rememberConfettiKitState
+import io.github.vinceglb.confettikit.core.Angle
+import io.github.vinceglb.confettikit.core.Party
+import io.github.vinceglb.confettikit.core.Position
+import io.github.vinceglb.confettikit.core.Spread
+import io.github.vinceglb.confettikit.core.emitter.Emitter
+import io.github.vinceglb.confettikit.core.models.Shape
+import io.github.vinceglb.confettikit.core.models.Size
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+
+enum class ConfettiPreset {
+    Burst,
+    Celebration,
+}
+
+@Stable
+class ConfettiState internal constructor(internal val kitState: ConfettiKitState) {
+    internal var preset: ConfettiPreset? by mutableStateOf(null)
+        private set
+
+    fun show(preset: ConfettiPreset) {
+        this.preset = preset
+        kitState.reset()
+    }
+
+    internal fun clear() {
+        preset = null
+    }
+}
+
+@Composable
+fun rememberConfettiState(): ConfettiState {
+    val kitState = rememberConfettiKitState()
+
+    return remember(kitState) { ConfettiState(kitState) }
+}
+
+@Composable
+fun Confetti(state: ConfettiState, modifier: Modifier = Modifier) {
+    val preset = state.preset ?: return
+    val colors = confettiColors()
+    val shapes = confettiShapes()
+    val parties = remember(preset, colors, shapes) { preset.parties(colors, shapes) }
+
+    ConfettiKit(
+        parties = parties,
+        state = state.kitState,
+        onParticleSystemEnded = { _, activeSystems -> if (activeSystems == 0) state.clear() },
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun CompletionConfetti(
+    completedIds: List<Long>,
+    relevantIds: List<Long>,
+    isLoaded: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val confetti = rememberConfettiState()
+    var previousCompletedIds by remember { mutableStateOf<Set<Long>?>(null) }
+
+    LaunchedEffect(completedIds, relevantIds, isLoaded) {
+        if (!isLoaded) return@LaunchedEffect
+
+        val completed = completedIds.toSet()
+        val previous = previousCompletedIds
+        previousCompletedIds = completed
+
+        if (previous == null) return@LaunchedEffect
+        if ((completed - previous).isEmpty()) return@LaunchedEffect
+
+        val relevant = relevantIds.toSet()
+
+        confetti.show(
+            if (relevant.isNotEmpty() && relevant.all { it in completed }) {
+                ConfettiPreset.Celebration
+            } else {
+                ConfettiPreset.Burst
+            }
+        )
+    }
+
+    Confetti(state = confetti, modifier = modifier)
+}
+
+@Composable
+private fun confettiColors(): List<Int> {
+    val colorScheme = MaterialTheme.colorScheme
+
+    return remember(colorScheme) {
+        listOf(
+                colorScheme.primary,
+                colorScheme.secondary,
+                colorScheme.tertiary,
+                colorScheme.primaryContainer,
+            )
+            .map { it.toArgb() }
+    }
+}
+
+@Composable
+private fun confettiShapes(): List<Shape> {
+    val materialShapes =
+        listOf(
+            MaterialShapes.Cookie9Sided.toShape(),
+            MaterialShapes.Cookie12Sided.toShape(),
+            MaterialShapes.Pill.toShape(),
+            MaterialShapes.SoftBurst.toShape(),
+            MaterialShapes.VerySunny.toShape(),
+        )
+
+    return remember(materialShapes) {
+        listOf(Shape.Circle, Shape.Square) + materialShapes.map { Shape.CustomShape(it) }
+    }
+}
+
+private fun ConfettiPreset.parties(colors: List<Int>, shapes: List<Shape>): List<Party> =
+    when (this) {
+        ConfettiPreset.Burst ->
+            listOf(
+                topRain(
+                    colors = colors,
+                    shapes = shapes,
+                    duration = 500.milliseconds,
+                    perSecond = 120,
+                )
+            )
+
+        ConfettiPreset.Celebration ->
+            listOf(
+                topRain(
+                    colors = colors,
+                    shapes = shapes,
+                    duration = 1200.milliseconds,
+                    perSecond = 80,
+                    timeToLive = 2000,
+                )
+            )
+    }
+
+private fun topRain(
+    colors: List<Int>,
+    shapes: List<Shape>,
+    duration: Duration,
+    perSecond: Int,
+    timeToLive: Long = 1500,
+): Party =
+    Party(
+        angle = Angle.BOTTOM,
+        spread = Spread.ROUND,
+        speed = 0f,
+        maxSpeed = 15f,
+        damping = 0.92f,
+        colors = colors,
+        shapes = shapes,
+        size = listOf(Size.SMALL, Size.MEDIUM),
+        timeToLive = timeToLive,
+        position = Position.Relative(0.0, 0.0).between(Position.Relative(1.0, 0.0)),
+        emitter = Emitter(duration = duration).perSecond(perSecond),
+    )

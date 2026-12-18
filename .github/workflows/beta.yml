@@ -34,7 +34,7 @@ jobs:
 
       - name: Build with Gradle
         run: |
-          ./gradlew assembleFossBeta \
+          ./gradlew assembleBeta \
           -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/signing-key.jks \
           -Pandroid.injected.signing.store.password=${{ secrets.KEYSTORE_PASSWORD }} \
           -Pandroid.injected.signing.key.alias=key0 \
@@ -43,7 +43,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: foss-beta.apk
+          name: nudge-beta.apk
           path: androidApp/build/outputs/**/*.apk
 
       - name: Upload APK to Discord
@@ -58,7 +58,7 @@ jobs:
             exit 1
           fi
           
-          message=$(echo "New Grit beta **${{ env.VERSION }}**")
+          message=$(echo "New Nudge beta **${{ env.VERSION }}**")
           curl -F "payload_json={\"content\":\"${message}\"}" \
-          -F "grit_beta=@${APK_PATH}" \
+          -F "nudge_beta=@${APK_PATH}" \
           ${{ env.WEBHOOK }}

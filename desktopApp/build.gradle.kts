@@ -46,7 +46,7 @@ kotlin {
             implementation(libs.compose.components.resources)
             implementation(libs.compose.windowsizeclass)
 
-            implementation(libs.jetbrains.navigation3.ui)
+            implementation(libs.jetbrains.navigation.compose)
 
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
@@ -64,4 +64,4 @@ kotlin {
     }
 }
 
-compose.desktop.application { mainClass = "com.shub39.grit.MainKt" }
+compose.desktop.application { mainClass = "com.yugentech.nudge.MainKt" }

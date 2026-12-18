@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-rootProject.name = "Grit"
+rootProject.name = "Nudge"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
