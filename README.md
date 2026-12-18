@@ -4,10 +4,6 @@
 
 <p><i>A to-do list and a daily habit tracker in one focused, ad-free app.</i></p>
 
-<br/>
-
-[Report Bug](https://github.com/MohammadAliUstad/Nudge/issues) · [Request Feature](https://github.com/MohammadAliUstad/Nudge/issues) · [Download Latest Release](https://github.com/MohammadAliUstad/Nudge/releases)
-
 </div>
 
 ---
