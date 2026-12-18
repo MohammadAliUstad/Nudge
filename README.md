@@ -2,8 +2,6 @@
 
 <h1>Nudge</h1>
 
-<p><i>A to-do list and a daily habit tracker in one focused, ad-free app.</i></p>
-
 </div>
 
 ---
@@ -53,6 +51,8 @@ Nudge is based on [Grit](https://github.com/shub39/Grit) by Shubham Gorai.
 
 ## Technical Architecture
 
+Nudge is a Kotlin Multiplatform app, with shared core and UI modules and a thin Android app on top.
+
 ```text
 Language:             Kotlin (Multiplatform)
 UI Framework:         Compose Multiplatform (Material 3 Expressive)
@@ -64,13 +64,17 @@ Code Style:           Spotless
 Min / Target SDK:     29 (Android 10) / 37
 ```
 
-### Modules
-* `:androidApp` - Builds the Android app, with the widgets and Android-specific code.
-* `:shared:ui` - Multiplatform UI: Compose screens for habits and tasks, and shared components.
-* `:shared:core` - Multiplatform core: domain models, repository interfaces and business logic.
-* `:desktopApp` - A desktop build, used for hot reload and testing features.
+### Project Layout
+
+```text
+androidApp/    The Android app, with the widgets and Android-specific code
+shared/ui/     Multiplatform UI: Compose screens for habits and tasks, and shared components
+shared/core/   Multiplatform core: domain models, repository interfaces and business logic
+desktopApp/    A desktop build, used for hot reload and testing features
+```
 
 ### Tech Stack
+
 * **Kotlin Multiplatform** - Shared code across Android and desktop.
 * **Compose Multiplatform** - Declarative UI toolkit.
 * **Material 3 Expressive** - The newest Material Design system, with adaptive layouts.
@@ -136,14 +140,16 @@ If you publish a fork, give it a different name, icon and application ID, and do
 
 By submitting a pull request, you agree that your contribution is licensed under GPL-3.0-or-later.
 
-### Credits
+---
 
-* [Grit](https://github.com/shub39/Grit), the app Nudge is built on
-* [Loop Habit Tracker](https://github.com/iSoron/uhabits)
-* [Compose Reorderable](https://github.com/Calvin-LL/Reorderable)
-* [MaterialKolor](https://github.com/jordond/MaterialKolor)
-* [ColorPicker Compose](https://github.com/skydoves/colorpicker-compose)
-* [Compose Calendar](https://github.com/boguszpawlowski/ComposeCalendar)
+## 🙏 Credits
+
+- [Grit](https://github.com/shub39/Grit), the app Nudge is built on
+- [Loop Habit Tracker](https://github.com/iSoron/uhabits)
+- [Compose Reorderable](https://github.com/Calvin-LL/Reorderable)
+- [MaterialKolor](https://github.com/jordond/MaterialKolor)
+- [ColorPicker Compose](https://github.com/skydoves/colorpicker-compose)
+- [Compose Calendar](https://github.com/boguszpawlowski/ComposeCalendar)
 
 ---
 
