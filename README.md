@@ -126,6 +126,16 @@ Nudge is free and open source software, licensed under the **GNU General Public 
 
 Nudge is a modified version of [Grit](https://github.com/shub39/Grit), Copyright (C) 2026 Shubham Gorai. The copyright notices at the top of the source files are Shubham Gorai's and are kept as the GPL requires.
 
+### Name and branding
+
+The license covers the code, not the brand. The **Nudge** name, the **Yugen Tech** name, the Nudge logo and the app icon are **not** licensed under the GPL and remain all rights reserved.
+
+If you publish a fork, give it a different name, icon and application ID, and don't present it as an official Nudge release. See [`NOTICE.md`](NOTICE.md) for details.
+
+### Contributing and licensing
+
+By submitting a pull request, you agree that your contribution is licensed under GPL-3.0-or-later.
+
 ### Credits
 
 * [Grit](https://github.com/shub39/Grit), the app Nudge is built on
