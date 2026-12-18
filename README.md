@@ -141,4 +141,4 @@ Nudge is a modified version of [Grit](https://github.com/shub39/Grit), Copyright
 
 Found a bug or have an idea? [Open an issue](https://github.com/MohammadAliUstad/Nudge/issues) or [send an email](mailto:mohammadaliustad@gmail.com).
 
-Nudge is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech). Also from the same desk: [Sessions](https://github.com/MohammadAliUstad/Sessions), a focus timer.
+Nudge is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech).
